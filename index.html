@@ -116,6 +116,39 @@
     }
     .card .link { margin-top: 18px; font-weight: 600; font-size: 0.92rem; }
 
+    /* Galeria de projetos */
+    .projects-intro { max-width: 680px; margin-bottom: 0; }
+    .projects-tags { margin-bottom: 48px; }
+    .projects { display: grid; gap: 64px; }
+    .project { scroll-margin-top: 84px; }
+    .project-head { display: flex; align-items: center; gap: 14px; }
+    .project-head h3, .repos-title { font-size: 1.3rem; letter-spacing: -0.01em; }
+    .project-desc { color: var(--muted); margin: 6px 0 22px; max-width: 680px; }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .shot { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .2s; }
+    .shot:hover { border-color: var(--accent); }
+    .shot a { display: block; cursor: zoom-in; }
+    .shot a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { padding: 18px 22px 22px; }
+    .shot h4 { font-size: 1.05rem; margin-bottom: 4px; }
+    .shot p { color: var(--muted); font-size: 0.95rem; }
+    .shots.single { grid-template-columns: 1fr; }
+    .shots.single .shot { display: grid; grid-template-columns: 1.7fr 1fr; align-items: center; }
+    .repos-title { margin: 64px 0 20px; }
+
+    /* Imagem ampliada */
+    .viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 16px; background: #06090d; color: var(--text); }
+    .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
+    .viewer-top, .viewer-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .viewer-top strong { display: block; line-height: 1.3; }
+    .viewer-top span, .viewer-nav span { color: var(--muted); font-size: 0.9rem; }
+    .viewer img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .viewer button { min-height: 44px; font-family: inherit; cursor: pointer; }
+    .viewer button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    .viewer-nav { justify-content: center; }
+    .viewer-nav[hidden] { display: none; }
+
     /* Habilidades */
     .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
     .skill-group h3 {
@@ -161,6 +194,7 @@
       section { padding: 64px 0; }
       .container { padding: 0 16px; }
       .edu { flex-direction: column; align-items: flex-start; }
+      .shots, .shots.single .shot { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -258,13 +292,77 @@
   <section id="projetos" class="alt">
     <div class="container">
       <h2 class="section-title">Projetos</h2>
-      <p class="section-sub">Alguns trabalhos e repositórios.</p>
+      <p class="section-sub projects-intro">Painéis em Power BI para transportadoras, da operação à diretoria. As imagens são recriações com dados e marca fictícios. Clique para ampliar.</p>
+      <div class="tags projects-tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">SQL</span></div>
+
+      <div class="projects">
+        <article class="project" id="projeto-frota-seguranca">
+          <div class="project-head"><h3>Frota e Segurança</h3><span class="badge">4 painéis</span></div>
+          <p class="project-desc">Acompanhamento da operação em trânsito: coletas, comportamento de direção, qualidade das viagens e combustível.</p>
+          <div class="shots">
+            <figure class="shot">
+              <a href="img/frota-seguranca/torre-de-controle.webp" aria-label="Ampliar Torre de Controle"><img src="img/frota-seguranca/torre-de-controle-mini.webp" width="1040" height="585" loading="lazy" alt="Painel Torre de Controle com dados fictícios"></a>
+              <figcaption><h4>Torre de Controle</h4><p>Coletas, tempos entre etapas e 16 indicadores do dia, para agir no desvio enquanto a operação acontece.</p></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="img/frota-seguranca/excesso-de-velocidade.webp" aria-label="Ampliar Excesso de Velocidade"><img src="img/frota-seguranca/excesso-de-velocidade-mini.webp" width="1040" height="585" loading="lazy" alt="Painel Excesso de Velocidade com dados fictícios"></a>
+              <figcaption><h4>Excesso de Velocidade</h4><p>Eventos por 1.000 km, gravidade e ranking de equipes, para direcionar as ações de segurança.</p></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="img/frota-seguranca/viagem-perfeita.webp" aria-label="Ampliar Análise da Viagem Perfeita"><img src="img/frota-seguranca/viagem-perfeita-mini.webp" width="1040" height="585" loading="lazy" alt="Painel Análise da Viagem Perfeita com dados fictícios"></a>
+              <figcaption><h4>Análise da Viagem Perfeita</h4><p>Nota de cada viagem e riscos apontados, para o supervisor saber por onde começar o dia.</p></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="img/frota-seguranca/abastecimento.webp" aria-label="Ampliar Abastecimento Gerencial"><img src="img/frota-seguranca/abastecimento-mini.webp" width="1040" height="585" loading="lazy" alt="Painel Abastecimento Gerencial com dados fictícios"></a>
+              <figcaption><h4>Abastecimento Gerencial</h4><p>Preço, eficiência e uso do posto interno, para separar o que é efeito de preço do que é consumo.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project" id="projeto-financeiro">
+          <div class="project-head"><h3>Financeiro</h3><span class="badge">2 painéis</span></div>
+          <p class="project-desc">Resultado do negócio e recebimento, com leitura por unidade, cliente e tipo de título.</p>
+          <div class="shots">
+            <figure class="shot">
+              <a href="img/financeiro/dre-gerencial.webp" aria-label="Ampliar DRE Gerencial"><img src="img/financeiro/dre-gerencial-mini.webp" width="1040" height="585" loading="lazy" alt="Painel DRE Gerencial com dados fictícios"></a>
+              <figcaption><h4>DRE Gerencial</h4><p>Receita, despesas, margem e Ebitda por unidade de negócio, para comparar o realizado com o orçado.</p></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="img/financeiro/cobranca.webp" aria-label="Ampliar Cobrança: Evolução dos Atrasos"><img src="img/financeiro/cobranca-mini.webp" width="1040" height="585" loading="lazy" alt="Painel Cobrança: Evolução dos Atrasos com dados fictícios"></a>
+              <figcaption><h4>Cobrança: Evolução dos Atrasos</h4><p>Títulos vencidos por tipo em 18 semanas, para priorizar os clientes que mais pesam no atraso.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project" id="projeto-comercial">
+          <div class="project-head"><h3>Comercial</h3><span class="badge">1 painel</span></div>
+          <p class="project-desc">Receita e carteira de clientes acompanhadas contra a meta do mês.</p>
+          <div class="shots single">
+            <figure class="shot">
+              <a href="img/comercial/bi-comercial.webp" aria-label="Ampliar BI Comercial"><img src="img/comercial/bi-comercial-mini.webp" width="1040" height="585" loading="lazy" alt="Painel BI Comercial com dados fictícios"></a>
+              <figcaption><h4>BI Comercial</h4><p>Receita x meta, projeção de fechamento e desempenho por cliente, para corrigir a rota antes do fim do mês.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project" id="projeto-entregas-armazem">
+          <div class="project-head"><h3>Entregas e Armazém</h3><span class="badge">2 painéis</span></div>
+          <p class="project-desc">Nível de serviço da última milha e produtividade da separação nas filiais.</p>
+          <div class="shots">
+            <figure class="shot">
+              <a href="img/entregas-armazem/performance-de-entregas.webp" aria-label="Ampliar Performance de Entregas"><img src="img/entregas-armazem/performance-de-entregas-mini.webp" width="1040" height="585" loading="lazy" alt="Painel Performance de Entregas com dados fictícios"></a>
+              <figcaption><h4>Performance de Entregas</h4><p>Entregas no prazo, causas de atraso e pendências, para o atendimento atuar junto às filiais.</p></figcaption>
+            </figure>
+            <figure class="shot">
+              <a href="img/entregas-armazem/produtividade-armazem.webp" aria-label="Ampliar Produtividade do Armazém"><img src="img/entregas-armazem/produtividade-armazem-mini.webp" width="1040" height="585" loading="lazy" alt="Painel Produtividade do Armazém com dados fictícios"></a>
+              <figcaption><h4>Produtividade do Armazém</h4><p>Toneladas por pessoa-dia, ranking de filiais e carteira parada, para equilibrar equipe e volume.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="repos-title">Repositórios</h3>
       <div class="grid">
-        <div class="card">
-          <h3>Painéis em Power BI para Alta Gerência</h3>
-          <p>Dashboards executivos e operacionais para transportadoras, consolidando indicadores de frota, combustível, tráfego e risco para apoiar a tomada de decisão da diretoria.</p>
-          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">SQL</span></div>
-        </div>
         <div class="card">
           <h3>Projetos em Power BI</h3>
           <p>Repositório com projetos e estudos de modelagem e visualização de dados em Power BI.</p>
@@ -337,6 +435,67 @@
   <footer>
     <div class="container">© 2026 Alison Krusciel · Canoas, RS</div>
   </footer>
+
+  <dialog class="viewer" aria-label="Imagem ampliada">
+    <div class="viewer-top">
+      <div><strong></strong><span></span></div>
+      <button class="btn" type="button" data-close>Fechar</button>
+    </div>
+    <img alt="">
+    <div class="viewer-nav">
+      <button class="btn" type="button" data-step="-1">← Anterior</button>
+      <span aria-live="polite"></span>
+      <button class="btn" type="button" data-step="1">Próxima →</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var v = document.querySelector('.viewer');
+      if (!v || !v.showModal) return; // sem suporte: o link abre a imagem
+      var img = v.querySelector('img'), nav = v.querySelector('.viewer-nav');
+      var links = [], i = 0, x0 = null;
+
+      function show(n) {
+        i = (n + links.length) % links.length;
+        var fig = links[i].closest('.shot');
+        img.src = links[i].href;
+        img.alt = links[i].querySelector('img').alt;
+        v.querySelector('.viewer-top strong').textContent = fig.querySelector('h4').textContent;
+        v.querySelector('.viewer-top span').textContent = links[i].closest('.project').querySelector('h3').textContent;
+        nav.querySelector('span').textContent = (i + 1) + ' de ' + links.length;
+        nav.hidden = links.length < 2;
+      }
+
+      document.querySelectorAll('.shot a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          links = Array.from(a.closest('.shots').querySelectorAll('a'));
+          show(links.indexOf(a));
+          v.showModal();
+          document.documentElement.style.overflow = 'hidden';
+        });
+      });
+      v.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+      v.addEventListener('click', function (e) {
+        var step = e.target.dataset.step;
+        if (step) show(i + Number(step));
+        else if (e.target === v || 'close' in e.target.dataset) v.close();
+      });
+      v.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
+      img.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      img.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var d = e.changedTouches[0].clientX - x0;
+        if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1));
+        x0 = null;
+      });
+    })();
+  </script>
 
 </body>
 </html>
