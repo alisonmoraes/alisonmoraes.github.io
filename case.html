@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Viagem Perfeita | Alison Krusciel</title>
+  <meta name="description" content="Pipeline orientado a eventos dentro do PostgreSQL que avalia cada viagem encerrada de uma transportadora.">
+  <meta property="og:title" content="Case Viagem Perfeita | Alison Krusciel">
+  <meta property="og:description" content="Pipeline orientado a eventos dentro do PostgreSQL que avalia cada viagem encerrada de uma transportadora.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/78050333?v=4">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/78050333?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="menu">
+      <a class="marca" href="index.html">Alison Krusciel</a>
+      <button class="abrir" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+      <nav id="navegacao" aria-label="Principal">
+        <button class="fechar" type="button">Fechar</button>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="case.html" aria-current="page">Case</a>
+        <a href="paineis.html">Painéis</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="wrap case-topo">
+      <div>
+        <h1>Análise da Viagem Perfeita</h1>
+        <p>Pipeline orientado a eventos, construído inteiramente dentro do PostgreSQL, que avalia cada viagem encerrada de uma transportadora. O gerente recebe a análise completa; o motorista, uma mensagem curta e construtiva no WhatsApp.</p>
+        <p class="status">Em homologação</p>
+      </div>
+      <div><img class="moldura" src="img/frota-seguranca/viagem-perfeita.webp" alt="Painel Análise da Viagem Perfeita com dados fictícios"></div>
+    </section>
+
+    <section class="numeros" aria-label="Números do case">
+      <ul>
+        <li><b>~100</b>viagens analisadas por dia</li>
+        <li><b>140 mil</b>viagens na base histórica</li>
+        <li><b>8</b>critérios avaliados por viagem</li>
+        <li><b>34</b>objetos de banco entregues</li>
+        <li><b>11</b>cenários de teste de ponta a ponta</li>
+      </ul>
+    </section>
+
+    <div class="wrap">
+      <div class="grupo abas so-js" role="group" aria-label="Partes do case">
+        <button class="btn" type="button" data-aba="visao-geral" aria-pressed="true">Visão geral</button>
+        <button class="btn" type="button" data-aba="arquitetura" aria-pressed="false">Arquitetura</button>
+        <button class="btn" type="button" data-aba="fluxo" aria-pressed="false">Fluxo do processo</button>
+        <button class="btn" type="button" data-aba="motor" aria-pressed="false">Motor de regras</button>
+        <button class="btn" type="button" data-aba="ia" aria-pressed="false">Desenvolvimento com IA</button>
+      </div>
+
+      <section class="painel-aba" id="visao-geral">
+        <h2 class="h2 titulo-aba">Visão geral</h2>
+        <div class="linha">
+          <div class="coluna">
+            <h3 class="h3">O problema</h3>
+            <ul>
+              <li>Avaliar viagem por viagem dependia de <b>análise manual</b> e não escalava.</li>
+              <li>O motorista não recebia retorno objetivo sobre o próprio desempenho.</li>
+              <li>Falhas de rastreamento eram confundidas com <b>atraso real</b>.</li>
+              <li>Viagens reabertas ou corrigidas deixavam a análise desatualizada.</li>
+            </ul>
+          </div>
+          <div class="coluna">
+            <h3 class="h3">A solução</h3>
+            <ul>
+              <li>A gravação da viagem pelo RPA <b>dispara a análise sozinha</b>, sem etapa manual.</li>
+              <li>Motor de regras em <b>Python rodando dentro do banco</b> (PL/Python), sem serviço externo.</li>
+              <li>Compara a viagem com a última do motorista, o histórico dele e o da <b>mesma rota</b> (90 dias).</li>
+              <li>Gera nota, risco, tendência, resumo executivo e mensagem para o motorista.</li>
+            </ul>
+          </div>
+          <div class="coluna">
+            <h3 class="h3">Decisões de engenharia</h3>
+            <ul>
+              <li><b>Idempotência:</b> só reanalisa quando os dados da viagem mudam.</li>
+              <li><b>Resiliência:</b> uma falha na análise vira “erro” na fila e nunca derruba a carga do RPA.</li>
+              <li><b>Parametrização:</b> tolerâncias, faixas e textos ajustáveis sem mudar código.</li>
+              <li><b>LGPD:</b> o CPF serve só para localizar o telefone no envio.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="tecnologias">PostgreSQL, PL/Python, triggers, JSONB, views, XML, RPA, LGPD e IA no desenvolvimento.</p>
+      </section>
+
+      <section class="painel-aba" id="arquitetura">
+        <h2 class="h2 titulo-aba">Arquitetura</h2>
+        <p class="nota">Ingestão por RPA, processamento orientado a eventos dentro do PostgreSQL e consumo por views. A tela do gerente e o robô de WhatsApp só leem dados prontos.</p>
+        <div class="diagrama" tabindex="0" role="region" aria-label="Diagrama de arquitetura">
+<div style="position: relative; width: 1186px; height: 516px; margin: 0 auto">
+<div style="position: absolute; left: 248px; top: 0; width: 664px; height: 432px; border-radius: 14px; background: #2A2E34"></div>
+<svg role="img" aria-label="De RPA diário para Tabela de origem" width="71" height="8" viewBox="0 0 71 8" preserveAspectRatio="none" style="position: absolute; left: 200px; top: 84px; width: 71px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 67 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg aria-hidden="true" width="36" height="8" viewBox="0 0 36 8" preserveAspectRatio="none" style="position: absolute; left: 200px; top: 232px; width: 36px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 36 4"></path></svg>
+<svg aria-hidden="true" width="8" height="124" viewBox="0 0 8 124" preserveAspectRatio="none" style="position: absolute; left: 232px; top: 112px; width: 8px; height: 124px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 124 L 4 0"></path></svg>
+<svg role="img" aria-label="De RPA de reabertos para Tabela de origem" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position: absolute; left: 236px; top: 108px; width: 35px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 31 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="De Tabela de origem para Triggers" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 448px; top: 96px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="De Triggers para Fila de análise" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 664px; top: 96px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="De Fila de análise para Motor de regras" width="8" height="63" viewBox="0 0 8 63" preserveAspectRatio="none" style="position: absolute; left: 812px; top: 136px; width: 8px; height: 63px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 59" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg role="img" aria-label="De Parâmetros para Motor de regras" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 664px; top: 232px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<svg role="img" aria-label="De Motor de regras para Views de consumo" width="8" height="63" viewBox="0 0 8 63" preserveAspectRatio="none" style="position: absolute; left: 812px; top: 272px; width: 8px; height: 63px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 59" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg aria-hidden="true" width="8" height="32" viewBox="0 0 8 32" preserveAspectRatio="none" style="position: absolute; left: 752px; top: 272px; width: 8px; height: 32px; overflow: visible; fill: none; stroke: #FFC20E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 32"></path></svg>
+<svg aria-hidden="true" width="396" height="8" viewBox="0 0 396 8" preserveAspectRatio="none" style="position: absolute; left: 360px; top: 300px; width: 396px; height: 8px; overflow: visible; fill: none; stroke: #FFC20E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 6"><path d="M 396 4 L 0 4"></path></svg>
+<svg role="img" aria-label="De Motor de regras para Reprocessamento, quando a análise falha" width="8" height="31" viewBox="0 0 8 31" preserveAspectRatio="none" style="position: absolute; left: 356px; top: 273px; width: 8px; height: 31px; overflow: visible; fill: none; stroke: #FFC20E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#FFC20E" stroke="none" style="stroke: none; fill: #FFC20E; fill: context-stroke"/></marker></defs><path d="M 4 31 L 4 4" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+<svg aria-hidden="true" width="8" height="32" viewBox="0 0 8 32" preserveAspectRatio="none" style="position: absolute; left: 356px; top: 168px; width: 8px; height: 32px; overflow: visible; fill: none; stroke: #FFC20E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 32 L 4 0"></path></svg>
+<svg aria-hidden="true" width="396" height="8" viewBox="0 0 396 8" preserveAspectRatio="none" style="position: absolute; left: 360px; top: 164px; width: 396px; height: 8px; overflow: visible; fill: none; stroke: #FFC20E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 6 6"><path d="M 0 4 L 396 4"></path></svg>
+<svg role="img" aria-label="De Reprocessamento de volta para Fila de análise" width="8" height="31" viewBox="0 0 8 31" preserveAspectRatio="none" style="position: absolute; left: 752px; top: 137px; width: 8px; height: 31px; overflow: visible; fill: none; stroke: #FFC20E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#FFC20E" stroke="none" style="stroke: none; fill: #FFC20E; fill: context-stroke"/></marker></defs><path d="M 4 31 L 4 4" marker-end="url(#dc-arrow-head-filled-9)"></path></svg>
+<svg aria-hidden="true" width="8" height="208" viewBox="0 0 8 208" preserveAspectRatio="none" style="position: absolute; left: 932px; top: 268px; width: 8px; height: 208px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 208"></path></svg>
+<svg role="img" aria-label="De Views de consumo para Tela do gerente" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 936px; top: 264px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-10" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-10)"></path></svg>
+<svg role="img" aria-label="De Views de consumo para WhatsApp do motorista" width="95" height="8" viewBox="0 0 95 8" preserveAspectRatio="none" style="position: absolute; left: 888px; top: 368px; width: 95px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-11" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 91 4" marker-end="url(#dc-arrow-head-filled-11)"></path></svg>
+<svg role="img" aria-label="De Views de consumo para Monitor da fila" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 936px; top: 472px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #C6CACE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-12" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C6CACE" stroke="none" style="stroke: none; fill: #C6CACE; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-12)"></path></svg>
+<div style="position: absolute; left: 0px; top: 64px; width: 200px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>RPA diário, 06:15</b><br><span style="font-size: 14px; color: #C6CACE">viagens finalizadas em D-1</span></span></div>
+<div style="position: absolute; left: 0px; top: 200px; width: 200px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>RPA de reabertos</b><br><span style="font-size: 14px; color: #C6CACE">exclui e regrava a viagem</span></span></div>
+<div style="position: absolute; left: 272px; top: 64px; width: 176px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Tabela de origem</b><br><span style="font-size: 14px; color: #C6CACE">1 linha por viagem</span></span></div>
+<div style="position: absolute; left: 496px; top: 64px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Triggers</b><br><span style="font-size: 14px; color: #C6CACE">insert, update, delete</span></span></div>
+<div style="position: absolute; left: 712px; top: 64px; width: 176px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFC20E; color: #15171A; border: 1px solid #FFC20E; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Fila de análise</b><br><span style="font-size: 14px; color: #15171A">JSONB, “pendente”</span></span></div>
+<div style="position: absolute; left: 272px; top: 200px; width: 176px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Reprocessamento</b><br><span style="font-size: 14px; color: #C6CACE">erros e cargas</span></span></div>
+<div style="position: absolute; left: 496px; top: 200px; width: 168px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Parâmetros</b><br><span style="font-size: 14px; color: #C6CACE">tolerâncias, faixas</span></span></div>
+<div style="position: absolute; left: 712px; top: 200px; width: 176px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFC20E; color: #15171A; border: 1px solid #FFC20E; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Motor de regras</b><br><span style="font-size: 14px; color: #15171A">PL/Python, 8 critérios</span></span></div>
+<div style="position: absolute; left: 272px; top: 336px; width: 616px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Views de consumo</b><br><span style="font-size: 14px; color: #C6CACE">gerencial, WhatsApp pendente, monitor da fila, exportação XML</span></span></div>
+<div style="position: absolute; left: 984px; top: 232px; width: 200px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Tela do gerente</b><br><span style="font-size: 14px; color: #C6CACE">nota, risco, resumo</span></span></div>
+<div style="position: absolute; left: 984px; top: 336px; width: 200px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>WhatsApp do motorista</b><br><span style="font-size: 14px; color: #C6CACE">via RPA existente</span></span></div>
+<div style="position: absolute; left: 984px; top: 440px; width: 200px; height: 72px; box-sizing: border-box; padding: 8px 6px; display: flex; align-items: center; justify-content: center; text-align: center; background: #15171A; color: #F2F1EA; border: 1px solid #6B727B; border-radius: 8px; font-size: 16px; line-height: 21px"><span><b>Monitor da fila</b><br><span style="font-size: 14px; color: #C6CACE">concluídas e erros</span></span></div>
+<div style="position: absolute; left: 0; top: 18px; font-weight: 700">Ingestão</div>
+<div style="position: absolute; left: 272px; top: 18px; font-weight: 700">Tudo dentro do PostgreSQL</div>
+<div style="position: absolute; left: 984px; top: 190px; font-weight: 700">Consumo</div>
+<div style="position: absolute; left: 530px; top: 314px; width: 100px; text-align: center; font-size: 14px; line-height: 16px; color: #FFC20E">falha vira “erro”</div>
+</div>
+</div>
+      </section>
+
+      <section class="painel-aba" id="fluxo">
+        <h2 class="h2 titulo-aba">Fluxo do processo</h2>
+        <p class="nota">Da gravação da viagem até o WhatsApp do motorista, tudo acontece sem intervenção manual. As placas amarelas são pontos de decisão.</p>
+        <div class="etapas so-js" role="group" aria-label="Etapas do fluxo">
+          <button type="button"><i>1</i>Ingestão</button>
+          <button type="button" class="decisao"><i>2</i>Entra na análise?</button>
+          <button type="button"><i>3</i>Montagem do pacote</button>
+          <button type="button" class="decisao"><i>4</i>Os dados mudaram?</button>
+          <button type="button"><i>5</i>Fila de análise</button>
+          <button type="button"><i>6</i>Motor de regras</button>
+          <button type="button" class="decisao"><i>7</i>Foi concluída?</button>
+          <button type="button"><i>8</i>Entrega</button>
+        </div>
+        <div class="etapa-caixa">
+          <div class="etapa-textos" aria-live="polite">
+            <div><h3>Ingestão</h3><p>Às 06:15 o RPA grava as viagens finalizadas no dia anterior. Quando uma viagem é reaberta, o RPA de reabertos a exclui, a análise antiga sai da tela, e depois a regrava.</p></div>
+            <div><h3>A viagem está finalizada, tem até 60 dias e não está “Em viagem”?</h3><p>Se não, fica fora da análise.</p></div>
+            <div><h3>Montagem do pacote</h3><p>Viagem atual, última viagem do motorista, histórico do motorista e histórico da rota (90 dias), reduzidos só aos campos usados na análise.</p></div>
+            <div><h3>Os dados mudaram?</h3><p>Se não, mantém a análise atual. Atualização só da data é ignorada.</p></div>
+            <div><h3>Fila de análise</h3><p>A viagem entra na fila com situação “pendente”, e um trigger aciona o motor na mesma transação.</p></div>
+            <div><h3>Motor de regras</h3><p>Classifica a viagem, avalia os riscos, compara com o histórico e escreve o resumo, as recomendações e a mensagem.</p></div>
+            <div><h3>A análise foi concluída?</h3><p>Se não, a situação vira “erro”: reprocessamento ou tratamento futuro por IA generativa.</p></div>
+            <div><h3>Situação “concluído”</h3><p>O gerente vê classificação, risco, resumo, pontos avaliados e recomendações. O RPA lê a mensagem pronta do motorista, envia pelo WhatsApp e marca como enviada; veículo terceiro não recebe. Tudo também disponível em XML.</p></div>
+          </div>
+          <div class="grupo so-js">
+            <button class="btn" type="button" data-passo="-1">Anterior</button>
+            <button class="btn cheio" type="button" data-passo="1">Próxima etapa</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="painel-aba" id="motor">
+        <h2 class="h2 titulo-aba">Motor de regras</h2>
+        <p class="nota">Regras calibradas com uma amostra real de viagens antes de ir para produção. A calibragem corrigiu leituras como “km 2.965” com ponto de milhar e falha de rastreamento tratada como atraso.</p>
+        <p class="formula">nota = realizados ÷ possíveis × 100</p>
+        <ul class="notas">
+          <li style="background: #f2f1ea"><b>abaixo de 70</b>Crítica</li>
+          <li style="background: #ffe9a8"><b>70 a 79</b>Regular</li>
+          <li style="background: #ffdb6b"><b>80 a 89</b>Boa</li>
+          <li style="background: #ffce3a"><b>90 a 94</b>Muito boa</li>
+          <li style="background: #ffc20e"><b>95 a 100</b>Excelente</li>
+        </ul>
+        <div class="linha">
+          <div class="coluna"><h3 class="h3">8 critérios</h3><p>Coleta, saída da origem, entrega, saída do destino, canhoto, consumo (tolerância de 3% sobre a média de fábrica), picos de condução e jornada. Para veículo terceiro, os critérios de telemetria não se aplicam.</p></div>
+          <div class="coluna"><h3 class="h3">Leitura comparativa</h3><p>Nível de risco (baixo, médio ou alto), tendência do motorista (evolução, estabilidade ou regressão) e posição na rota por percentil. O resumo executivo tem até 20 linhas e a mensagem ao motorista até 5, sempre começando pelo que foi bem.</p></div>
+        </div>
+      </section>
+
+      <section class="painel-aba" id="ia">
+        <h2 class="h2 titulo-aba">Desenvolvimento com IA</h2>
+        <div class="linha tempo">
+          <div class="destaque"><b>1 tarde</b><p class="suave">para gravar a estrutura do banco, a fila, o motor de regras e a calibração com dados reais, com apoio de IA</p></div>
+          <div><b>27 a 41 dias úteis</b><p class="suave">estimativa para as mesmas fases feitas por um desenvolvedor júnior/pleno sem IA</p></div>
+        </div>
+        <p class="nota">A IA executou as partes técnicas e repetitivas. As decisões de negócio e a validação ficaram com as pessoas.</p>
+        <ol class="papeis">
+          <li>Pessoas<b>Definir</b>Objetivo, regras e decisões: chave, reanálise, terceiros e tolerâncias.</li>
+          <li>Pessoas<b>Fornecer dados</b>Estrutura real e amostras extraídas da base.</li>
+          <li class="ia">IA<b>Construir e testar</b>Código, cenários de teste e calibração em minutos por rodada.</li>
+          <li>Pessoas<b>Validar</b>Revisão dos resultados e homologação com a operação.</li>
+          <li class="ia">IA e pessoas<b>Documentar</b>Guia de operação, inventário e apresentações.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="placa unica"><nav aria-label="Próxima página"><a href="paineis.html"><span>Próxima saída</span><b>Painéis de BI <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></b></a></nav></div>
+    <p>© 2026 Alison Krusciel, Canoas, RS</p>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

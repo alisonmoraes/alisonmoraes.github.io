@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painéis de BI | Alison Krusciel</title>
+  <meta name="description" content="Nove painéis em Power BI para transportadoras: frota, segurança, financeiro, comercial, entregas e armazém.">
+  <meta property="og:title" content="Painéis de BI | Alison Krusciel">
+  <meta property="og:description" content="Nove painéis em Power BI para transportadoras: frota, segurança, financeiro, comercial, entregas e armazém.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/78050333?v=4">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/78050333?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="menu">
+      <a class="marca" href="index.html">Alison Krusciel</a>
+      <button class="abrir" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+      <nav id="navegacao" aria-label="Principal">
+        <button class="fechar" type="button">Fechar</button>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="case.html">Case</a>
+        <a href="paineis.html" aria-current="page">Painéis</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap">
+    <div class="paineis-topo">
+      <h1>Painéis de BI</h1>
+      <p>Painéis em Power BI para transportadoras, da operação à diretoria, com DAX, Power Query e SQL. As imagens são recriações com dados e marca fictícios.</p>
+    </div>
+
+    <div class="grupo filtros so-js" role="group" aria-label="Filtrar por área">
+      <button class="btn" type="button" aria-pressed="true">Todos</button>
+      <button class="btn" type="button" aria-pressed="false" data-area="Frota e Segurança">Frota e Segurança</button>
+      <button class="btn" type="button" aria-pressed="false" data-area="Financeiro">Financeiro</button>
+      <button class="btn" type="button" aria-pressed="false" data-area="Comercial">Comercial</button>
+      <button class="btn" type="button" aria-pressed="false" data-area="Entregas e Armazém">Entregas e Armazém</button>
+    </div>
+
+    <section class="destaque-painel so-js" aria-label="Painel em destaque">
+      <button class="ampliar" type="button" data-ampliar aria-label="Ampliar Torre de Controle"><img src="img/frota-seguranca/torre-de-controle.webp" alt="Painel Torre de Controle com dados fictícios"></button>
+      <div class="info">
+        <div aria-live="polite">
+          <p class="grupo-nome">Frota e Segurança</p>
+          <h2>Torre de Controle</h2>
+          <p class="descricao">Coletas, tempos entre etapas e 16 indicadores do dia, para agir no desvio enquanto a operação acontece.</p>
+        </div>
+        <div class="grupo">
+          <button class="btn redondo" type="button" data-passo="-1" aria-label="Painel anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="btn redondo" type="button" data-passo="1" aria-label="Próximo painel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="btn cheio" type="button" data-ampliar>Ampliar</button>
+          <span class="contagem suave">1 de 9</span>
+        </div>
+      </div>
+    </section>
+
+    <ul class="miniaturas">
+        <li><a href="img/frota-seguranca/torre-de-controle.webp" data-area="Frota e Segurança" data-texto="Coletas, tempos entre etapas e 16 indicadores do dia, para agir no desvio enquanto a operação acontece." aria-current="true"><img src="img/frota-seguranca/torre-de-controle-mini.webp" width="1040" height="585" alt="">Torre de Controle</a></li>
+        <li><a href="img/frota-seguranca/excesso-de-velocidade.webp" data-area="Frota e Segurança" data-texto="Eventos por 1.000 km, gravidade e ranking de equipes, para direcionar as ações de segurança."><img src="img/frota-seguranca/excesso-de-velocidade-mini.webp" width="1040" height="585" alt="">Excesso de Velocidade</a></li>
+        <li><a href="img/frota-seguranca/viagem-perfeita.webp" data-area="Frota e Segurança" data-texto="Nota de cada viagem e riscos apontados, para o supervisor saber por onde começar o dia."><img src="img/frota-seguranca/viagem-perfeita-mini.webp" width="1040" height="585" alt="">Análise da Viagem Perfeita</a></li>
+        <li><a href="img/frota-seguranca/abastecimento.webp" data-area="Frota e Segurança" data-texto="Preço, eficiência e uso do posto interno, para separar o que é efeito de preço do que é consumo."><img src="img/frota-seguranca/abastecimento-mini.webp" width="1040" height="585" alt="">Abastecimento Gerencial</a></li>
+        <li><a href="img/financeiro/dre-gerencial.webp" data-area="Financeiro" data-texto="Receita, despesas, margem e Ebitda por unidade de negócio, para comparar o realizado com o orçado."><img src="img/financeiro/dre-gerencial-mini.webp" width="1040" height="585" alt="">DRE Gerencial</a></li>
+        <li><a href="img/financeiro/cobranca.webp" data-area="Financeiro" data-texto="Títulos vencidos por tipo em 18 semanas, para priorizar os clientes que mais pesam no atraso."><img src="img/financeiro/cobranca-mini.webp" width="1040" height="585" alt="">Cobrança: Evolução dos Atrasos</a></li>
+        <li><a href="img/comercial/bi-comercial.webp" data-area="Comercial" data-texto="Receita x meta, projeção de fechamento e desempenho por cliente, para corrigir a rota antes do fim do mês."><img src="img/comercial/bi-comercial-mini.webp" width="1040" height="585" alt="">BI Comercial</a></li>
+        <li><a href="img/entregas-armazem/performance-de-entregas.webp" data-area="Entregas e Armazém" data-texto="Entregas no prazo, causas de atraso e pendências, para o atendimento atuar junto às filiais."><img src="img/entregas-armazem/performance-de-entregas-mini.webp" width="1040" height="585" alt="">Performance de Entregas</a></li>
+        <li><a href="img/entregas-armazem/produtividade-armazem.webp" data-area="Entregas e Armazém" data-texto="Toneladas por pessoa-dia, ranking de filiais e carteira parada, para equilibrar equipe e volume."><img src="img/entregas-armazem/produtividade-armazem-mini.webp" width="1040" height="585" alt="">Produtividade do Armazém</a></li>
+    </ul>
+
+    <section class="repos">
+      <h2 class="h3">Repositórios no GitHub</h2>
+      <a href="https://github.com/alisonmoraes/PowerBI" target="_blank" rel="noopener"><b>Projetos em Power BI</b><span>Projetos e estudos de modelagem e visualização de dados.</span></a>
+      <a href="https://github.com/alisonmoraes/Phyton" target="_blank" rel="noopener"><b>Python: exercícios e testes</b><span>Scripts voltados a manipulação e análise de dados.</span></a>
+    </section>
+  </main>
+
+  <dialog class="visor" aria-label="Painel ampliado">
+    <div class="visor-topo"><b>Torre de Controle</b><button class="btn cheio" type="button" data-fechar>Fechar</button></div>
+    <img src="img/frota-seguranca/torre-de-controle.webp" loading="lazy" alt="Painel Torre de Controle com dados fictícios">
+    <div class="grupo">
+      <button class="btn" type="button" data-passo="-1">Anterior</button>
+      <span class="contagem" aria-live="polite">1 de 9</span>
+      <button class="btn" type="button" data-passo="1">Próximo</button>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="placa unica"><nav aria-label="Próxima página"><a href="contato.html"><span>Próxima saída</span><b>Contato <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></b></a></nav></div>
+    <p>© 2026 Alison Krusciel, Canoas, RS</p>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/paineis.js"></script>
+</body>
+</html>
